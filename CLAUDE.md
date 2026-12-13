@@ -60,7 +60,14 @@ Report assessment, Education and awareness, Supervision and quality.
 - Routes: `/login`, `/signup`, `/` (My use cases), later `/review`, `/dashboard` (manager only)
 - Sign-up collects full name, email, password (sent as `full_name` metadata; the DB trigger creates the profile).
   Departments are chosen per use case, not at sign-up (departments are readable only when logged in).
+- `src/pages/Review.jsx` – manager review: all use cases with author, filters, status + comment
+- `src/pages/Dashboard.jsx` – manager dashboard; metrics in `src/lib/dashboardMetrics.js`,
+  UI blocks in `src/components/dashboard/` (StatCard, BreakdownTable)
 - `*.local.md` files hold local test-account notes and are git-ignored.
+
+## Custom skills
+- `.claude/skills/new-dashboard-card/SKILL.md` – how to add a dashboard number/card/table
+  (`/new-dashboard-card <metric>`). Use it for every new dashboard metric.
 
 ## Roles
 - Employee: sign up, log in, CRUD only their own use cases, sees status + manager comment but cannot change them.
