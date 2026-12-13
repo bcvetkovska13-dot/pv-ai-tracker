@@ -52,6 +52,16 @@ supabase/
 Departments (themed): Patient consultations, Healthcare professional consultations,
 Report assessment, Education and awareness, Supervision and quality.
 
+## App structure (current)
+- `src/config.js` – app name, GitHub URL, demo manager credentials shown on the login page
+- `src/lib/AuthContext.jsx` – session + profile (role) for the whole app, `useAuth()`
+- `src/components/ProtectedRoute.jsx` – redirects to /login when logged out; `managerOnly` sends employees home
+- `src/components/Layout.jsx` – header nav (Review/Dashboard only for managers), logout, footer with GitHub link
+- Routes: `/login`, `/signup`, `/` (My use cases), later `/review`, `/dashboard` (manager only)
+- Sign-up collects full name, email, password (sent as `full_name` metadata; the DB trigger creates the profile).
+  Departments are chosen per use case, not at sign-up (departments are readable only when logged in).
+- `*.local.md` files hold local test-account notes and are git-ignored.
+
 ## Roles
 - Employee: sign up, log in, CRUD only their own use cases, sees status + manager comment but cannot change them.
 - Manager: everything above + sees all use cases (with author name), filters by status/department,
