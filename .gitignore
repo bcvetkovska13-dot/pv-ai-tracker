@@ -16,5 +16,8 @@ Thumbs.db
 .vscode/
 .idea/
 
+# local test account notes (never commit)
+*.local.md
+
 # local Claude settings
 .claude/settings.local.json
